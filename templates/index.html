@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduPilot | Academic & Career Mentor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">E</div><div><b>EduPilot</b><small>LEARN WITH DIRECTION</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <button class="nav-link active" data-page="dashboard"><span>◫</span> AI Dashboard</button>
+      <button class="nav-link" data-page="roadmap"><span>⌁</span> Career Roadmap</button>
+      <button class="nav-link" data-page="analytics"><span>▥</span> Analytics</button>
+      <button class="nav-link" data-page="mentor"><span>✧</span> AI Chat Mentor</button>
+      <button class="nav-link" data-page="setup"><span>▤</span> Student Setup</button>
+      <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-profile"><div class="avatar" id="avatar">S</div><div><b id="sideName">Student</b><small id="sideGoal">Web Developer</small></div></div>
+      <button id="themeQuick" class="theme-quick">◐ <span>Toggle appearance</span></button>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div><span class="eyebrow" id="topEyebrow">YOUR LEARNING SPACE</span><h1 id="pageTitle">AI Dashboard</h1></div><div class="top-actions"><span class="today-pill" id="todayLabel"></span><div class="avatar top-avatar" id="topAvatar">S</div></div></header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-banner"><div><span class="banner-kicker">YOUR PERSONAL LEARNING COMPANION</span><h2>Welcome back, <span id="welcomeName">Student</span> <span>✦</span></h2><p>Make today count. Small, consistent steps build remarkable careers.</p></div><div class="banner-orb">✧</div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">◷</div><span>Today's Classes</span><strong id="classCount">0</strong><small>Scheduled sessions</small></article>
+        <article class="stat-card"><div class="stat-icon orange">▣</div><span>Pending Tasks</span><strong id="pendingCount">0</strong><small>Assignments & deadlines</small></article>
+        <article class="stat-card"><div class="stat-icon green">◎</div><span>Avg. Attendance</span><strong id="avgAttendance">0%</strong><small>Across tracked subjects</small></article>
+        <article class="stat-card"><div class="stat-icon blue">⌁</div><span>Career Progress</span><strong id="careerProgress">0%</strong><small>Roadmap completion</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">YOUR SCHEDULE</span><h3>Today's Classes</h3></div><span class="soft-badge" id="dayBadge">Today</span></div><div id="classList" class="class-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">STAY ON TRACK</span><h3>Upcoming Tasks</h3></div><button class="text-action" data-goto="setup">Manage all →</button></div><div id="taskList" class="task-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">YOUR ATTENDANCE</span><h3>Subject Overview</h3></div><span class="soft-badge">Live estimate</span></div><div id="attendanceList" class="attendance-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">TIME WELL SPENT</span><h3>Available Study Windows</h3></div></div><div id="freeList" class="free-list"></div><p class="helper-text">Calculated from your timetable within an 08:00–21:00 planning window.</p></article>
+      </div>
+      <article class="mentor-banner"><div class="mentor-icon">✧</div><div class="mentor-copy"><span class="eyebrow">AI PERSONAL MENTOR PLAN</span><h3>Your Mentor's Briefing for Today</h3><p id="dailyBrief">Your personalized study briefing will appear here.</p></div><button class="primary-btn" data-goto="mentor">Ask your mentor <span>→</span></button></article>
+    </section>
+
+    <section class="page" id="page-roadmap">
+      <div class="section-intro"><div><span class="eyebrow">BUILD YOUR FUTURE</span><h2 id="roadmapTitle">Web Developer Roadmap</h2><p>Turn your career goal into clear, achievable milestones.</p></div><div class="progress-summary"><strong id="roadmapPercent">0%</strong><span>Overall completion</span></div></div>
+      <div class="roadmap-track"><div id="milestoneList"></div></div>
+    </section>
+
+    <section class="page" id="page-analytics">
+      <div class="section-intro"><div><span class="eyebrow">MEASURE YOUR MOMENTUM</span><h2>Learning Analytics</h2><p>Understand your consistency and celebrate progress.</p></div><button class="primary-btn" id="logStudyBtn">＋ Log study time</button></div>
+      <div class="stats-grid analytics-stats">
+        <article class="stat-card"><div class="stat-icon purple">◷</div><span>Study this week</span><strong id="weekHours">0h</strong><small>Last seven days</small></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><span>Tasks completed</span><strong id="tasksDone">0/0</strong><small>Across all work items</small></article>
+        <article class="stat-card"><div class="stat-icon blue">◉</div><span>Weekly consistency</span><strong id="consistency">0%</strong><small>Against your daily target</small></article>
+        <article class="stat-card"><div class="stat-icon orange">✧</div><span>AI readiness</span><strong id="readiness">0/100</strong><small>Illustrative progress indicator</small></article>
+      </div>
+      <div class="content-grid analytics-grid"><article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">YOUR ROUTINE</span><h3>Weekly Study Hours</h3></div></div><canvas id="studyChart" height="120"></canvas></article><article class="panel"><div class="panel-head"><div><span class="eyebrow">SKILL DEVELOPMENT</span><h3>Roadmap Progress</h3></div></div><div id="skillBreakdown"></div></article></div>
+    </section>
+
+    <section class="page" id="page-mentor">
+      <div class="section-intro"><div><span class="eyebrow">HERE WHEN YOU NEED GUIDANCE</span><h2>AI Chat Mentor</h2><p>Ask about academics, DSA, projects, study planning or your career.</p></div><span class="online-pill">● Mentor available</span></div>
+      <div class="chat-panel"><div class="chat-header"><div class="mentor-avatar">✧</div><div><b>EduPilot Mentor</b><small>Academic & career guidance</small></div><span class="online-pill">● Online</span></div><div class="chat-messages" id="chatMessages"><div class="chat-bubble assistant"><b>EduPilot Mentor</b><p>Hello! I'm here to help you plan your studies, practise DSA and move towards your career goals. What would you like to work on?</p></div></div><div class="suggestions"><button class="suggestion">Create a study plan for today</button><button class="suggestion">How should I prepare for DSA?</button><button class="suggestion">Guide me for web development</button></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask your mentor anything..." autocomplete="off"><button class="primary-btn">Send ↑</button></form><p class="helper-text chat-note">AI guidance is educational and should be checked against your course requirements.</p></div>
+    </section>
+
+    <section class="page" id="page-setup">
+      <div class="section-intro"><div><span class="eyebrow">MAKE EDUPILOT YOURS</span><h2>Student Setup</h2><p>Add your academic details and learning activities.</p></div></div>
+      <div class="setup-grid">
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">ACADEMIC PROFILE</span><h3>Student Information</h3></div></div><form id="profileForm" class="form-grid"><label>Full name<input name="name" required></label><label>College<input name="college"></label><label>Branch<input name="branch"></label><label>Year<select name="year"><option>1st Year</option><option>2nd Year</option><option selected>3rd Year</option><option>4th Year</option></select></label><label class="full">Career goal<select name="career_goal"><option>Web Developer</option><option>Data Analyst</option><option>Machine Learning Engineer</option><option>Cloud / DevOps Engineer</option><option>Software Engineer</option></select></label><label class="full">Daily study target (hours)<input name="daily_target" type="number" min="0.5" max="16" step="0.5" value="2"></label><button class="primary-btn full">Save profile</button></form></article>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">WEEKLY ROUTINE</span><h3>Add a Class</h3></div></div><form id="timetableForm" class="form-grid"><label>Day<select name="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label><label>Subject<input name="subject" required></label><label>Start time<input name="start_time" type="time" required></label><label>End time<input name="end_time" type="time" required></label><label class="full">Room / venue<input name="room"></label><button class="primary-btn full">＋ Add to timetable</button></form></article>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">ATTENDANCE TRACKER</span><h3>Add Subject Attendance</h3></div></div><form id="attendanceForm" class="form-grid"><label class="full">Subject<input name="subject" required></label><label>Classes attended<input name="attended" type="number" min="0" required></label><label>Total classes<input name="total" type="number" min="0" required></label><button class="primary-btn full">＋ Save attendance</button></form></article>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">DON'T MISS A DEADLINE</span><h3>Add an Academic Task</h3></div></div><form id="taskForm" class="form-grid"><label class="full">Task title<input name="title" required placeholder="e.g. DBMS assignment"></label><label>Type<select name="kind"><option>Assignment</option><option>Exam</option><option>Project</option></select></label><label>Due date<input name="due_date" type="date"></label><button class="primary-btn full">＋ Add task</button></form></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="section-intro"><div><span class="eyebrow">PREFERENCES</span><h2>Settings</h2><p>Manage your learning preferences and AI connection.</p></div></div>
+      <div class="settings-grid"><article class="panel"><div class="panel-head"><div><span class="eyebrow">PERSONALIZATION</span><h3>App Preferences</h3></div></div><form id="settingsForm" class="form-grid"><label>Reminder time<input type="time" name="reminder_time"></label><label>Appearance<select name="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label><label class="check-row full"><input type="checkbox" name="reminders"> Smart study reminders</label><label class="check-row full"><input type="checkbox" name="weekly_digest"> Weekly progress digest</label><button class="primary-btn full">Save preferences</button></form></article>
+      <article class="panel"><div class="panel-head"><div><span class="eyebrow">OPTIONAL AI CAPABILITY</span><h3>Google Gemini Integration</h3></div><span class="soft-badge">Optional</span></div><p class="panel-description">To enable generative mentor responses, add your Gemini API key to the server-side <code>.env</code> file as <code>GEMINI_API_KEY</code>. Never paste a secret key into public frontend code.</p><div class="key-status"><span class="status-dot"></span><div><b>Built-in mentor active</b><small>The app works without an external API key.</small></div></div><div class="notice">Timetable image OCR is a future enhancement in this starter build. The report describes it as an optional AI capability.</div></article>
+      <article class="panel"><div class="panel-head"><div><span class="eyebrow">DEVELOPMENT</span><h3>Demo Data</h3></div></div><p class="panel-description">The database starts with sample data aligned to the report's demonstration scenario. Reset it if you want to restore the original sample records.</p><button class="outline-btn" id="resetDemo">Restore demo data</button></article></div>
+    </section>
+    <div class="toast-message" id="toast"></div>
+    <footer>EduPilot · Academic & Career Mentor <span>Built for focused learning</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
